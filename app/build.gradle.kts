@@ -12,8 +12,8 @@ android {
         applicationId = "com.cyq.awa.hfspro"
         minSdk = 23
         targetSdk = 35
-        versionCode = 18
-        versionName = "1.8.5.3"
+        versionCode = 19
+        versionName = "1.8.6"
     }
 
     buildTypes {
