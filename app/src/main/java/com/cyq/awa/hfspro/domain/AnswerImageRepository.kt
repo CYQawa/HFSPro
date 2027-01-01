@@ -70,7 +70,11 @@ object AnswerImageRepository {
         val key = if (marks.isEmpty()) rawKey(url) else markedKey(url, marks)
         cache.get(key)?.let { return@withContext it }
 
-        val lock = urlLocks.computeIfAbsent(url) { Any() }
+        // 注意：ConcurrentHashMap.computeIfAbsent 是 API 24 的默认方法，minSdk 23 设备会抛
+        // NoSuchMethodError，这里改用所有版本都支持的加锁查询。
+        val lock = synchronized(urlLocks) {
+            urlLocks[url] ?: Any().also { urlLocks[url] = it }
+        }
         synchronized(lock) {
             cache.get(key)?.let { return@withContext it }
             if (marks.isEmpty()) {
